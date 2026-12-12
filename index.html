@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPDK USM — Digital Learning Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Status & Accessibility Bar -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <span class="brand-badge">PPDK USM</span>
+      <span class="brand-title">CalmLearn</span>
+    </div>
+
+    <div class="status-pills" aria-live="polite">
+      <span id="network-pill" class="pill pill-online" title="Network & Offline Resilience Status">
+        🟢 Online (Synced)
+      </span>
+      <span id="perf-pill" class="pill pill-perf" title="Real-time UI & Audio Feedback Latency">
+        ⚡ Feedback: -- ms
+      </span>
+      <button id="btn-toggle-offline" class="btn-mini" type="button" title="Test Fault Tolerance / Offline Mode">
+        Simulate Wi-Fi Drop
+      </button>
+      <button id="btn-toggle-contrast" class="btn-mini" type="button" title="Toggle High-Contrast Accessibility Mode">
+        High Contrast
+      </button>
+      <button id="btn-toggle-sound" class="btn-mini" type="button" title="Toggle Audio & Voice">
+        🔊 Sound: ON
+      </button>
+      <button id="btn-logout" class="btn-mini btn-danger hidden" type="button">
+        Switch User
+      </button>
+    </div>
+  </header>
+
+  <main id="app-main" class="container" role="main">
+    <!-- VIEW 1: ROLE-BASED LOGIN SCREEN -->
+    <section id="view-login" class="card view-section">
+      <div class="hero-header">
+        <h1>Welcome to PPDK USM Learning Space</h1>
+        <p class="subtitle">Tap your picture to start learning, or sign in as a teacher.</p>
+      </div>
+
+      <h2 class="section-label">Student Learners (Tap Your Avatar)</h2>
+      <div id="student-avatar-grid" class="avatar-grid"></div>
+
+      <div class="divider"><span>Teacher &amp; Staff Access (RBAC Protected)</span></div>
+
+      <div class="teacher-login-box">
+        <button id="btn-open-teacher-login" class="btn-secondary btn-large" type="button">
+          👩‍🏫 Teacher Dashboard Login
+        </button>
+
+        <form id="teacher-login-form" class="teacher-form hidden" autocomplete="off">
+          <div class="form-row">
+            <label for="teacher-user">Username</label>
+            <input id="teacher-user" type="text" placeholder="teacher" required />
+          </div>
+          <div class="form-row">
+            <label for="teacher-pass">Password</label>
+            <input id="teacher-pass" type="password" placeholder="ppdk2026" required />
+          </div>
+          <p class="hint-text">Demo Credentials — Username: <strong>teacher</strong> | Password: <strong>ppdk2026</strong></p>
+          <p id="teacher-login-error" class="error-text hidden"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Sign In as Teacher</button>
+            <button id="btn-cancel-teacher" type="button" class="btn-ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHILD HOME / MODULE SELECTOR -->
+    <section id="view-child-home" class="card view-section hidden">
+      <div class="child-banner">
+        <div>
+          <h1 id="child-greeting">Hello!</h1>
+          <p class="subtitle">Choose a calm activity to play and earn stars.</p>
+        </div>
+        <div class="star-counter" aria-label="Total Stars Earned">
+          ⭐ <span id="child-star-count">0</span> Stars
+        </div>
+      </div>
+
+      <div id="module-grid" class="module-grid"></div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE LEARNING ACTIVITY STAGE -->
+    <section id="view-activity" class="card view-section hidden">
+      <div class="activity-header">
+        <button id="btn-back-home" class="btn-secondary btn-touch" type="button">⬅ Back</button>
+        <div class="activity-title-wrap">
+          <h2 id="activity-title">Activity</h2>
+          <span id="activity-step" class="step-badge">Question 1 / 3</span>
+        </div>
+        <button id="btn-repeat-voice" class="btn-secondary btn-touch" type="button">🔊 Hear Again</button>
+      </div>
+
+      <div id="activity-prompt-box" class="prompt-box">
+        <div id="activity-visual" class="prompt-visual"></div>
+        <h2 id="activity-question" class="prompt-question"></h2>
+      </div>
+
+      <div id="activity-options" class="options-grid"></div>
+
+      <div id="activity-feedback" class="feedback-banner hidden" role="status" aria-live="assertive"></div>
+    </section>
+
+    <!-- VIEW 4: TEACHER DASHBOARD & QA EVIDENCE -->
+    <section id="view-teacher" class="card view-section hidden">
+      <div class="dashboard-header">
+        <div>
+          <h1>PPDK Teacher Dashboard</h1>
+          <p class="subtitle">Track student progress, award stars, and verify architecture quality metrics.</p>
+        </div>
+        <div class="dashboard-actions">
+          <button id="btn-export-csv" class="btn-primary" type="button">⬇ Export CSV Report</button>
+          <button id="btn-force-sync" class="btn-secondary" type="button">🔄 Sync Now</button>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards -->
+      <div id="teacher-kpi-grid" class="kpi-grid"></div>
+
+      <!-- Student Progress Table -->
+      <h2 class="dash-section-title">Student Progress &amp; Rewards</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Completed Activities</th>
+              <th>Accuracy</th>
+              <th>Total Stars</th>
+              <th>Last Active</th>
+              <th>Reward Action</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-student-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Quality Attributes Live Evidence Panel -->
+      <h2 class="dash-section-title">Architecture Quality Attributes — Live Verification Evidence</h2>
+      <div class="qa-grid">
+        <div class="qa-card">
+          <h3>1. Performance (&lt;100ms Feedback)</h3>
+          <p id="qa-perf-summary" class="qa-metric">No interactions recorded yet.</p>
+          <ul id="qa-perf-log" class="qa-log"></ul>
+        </div>
+
+        <div class="qa-card">
+          <h3>2. Fault Tolerance / Offline Resilience</h3>
+          <p id="qa-offline-summary" class="qa-metric"></p>
+          <ul id="qa-sync-log" class="qa-log"></ul>
+        </div>
+
+        <div class="qa-card">
+          <h3>3. Modularity &amp; Extensibility (Plugins)</h3>
+          <p id="qa-mod-summary" class="qa-metric"></p>
+          <button id="btn-demo-plugin" class="btn-secondary" type="button" style="margin-top:8px;">
+            + Live Demo: Inject New Module Plugin
+          </button>
+          <ul id="qa-mod-list" class="qa-log"></ul>
+        </div>
+
+        <div class="qa-card">
+          <h3>4. Security (Role-Based Access Control)</h3>
+          <p class="qa-metric">Child accounts are restricted from Teacher routes; teacher access requires authentication.</p>
+          <ul id="qa-security-log" class="qa-log"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    CKS221/CSE341 Software Architecture &amp; Design — Group 1 (PPDK USM Prototype)
+  </footer>
+
+  <!-- Modular Script Loading Order (Zero Build Tools / Works directly via file://) -->
+  <!-- 1. Leader (CHEN XING): Auth, RBAC, LocalStorage & Offline Sync Engine -->
+  <script src="js/auth-offline.js"></script>
+  <!-- 2. Li Jianzheng: Accessible UI Controls & <100ms Web Audio + Speech Engine -->
+  <script src="js/audio-ui.js"></script>
+  <!-- 3. Ma yifei: Modular Activity Plugin Registry + Literacy & Numeracy -->
+  <script src="js/activity-core.js"></script>
+  <script src="js/modules/literacy.js"></script>
+  <script src="js/modules/numeracy.js"></script>
+  <!-- 4. YANG JINKE: 4 Extended Modular Learning Plugins -->
+  <script src="js/modules/cognitive.js"></script>
+  <script src="js/modules/communication.js"></script>
+  <script src="js/modules/basic-living.js"></script>
+  <script src="js/modules/social-skills.js"></script>
+  <!-- 5. CHENG ZIANG: Teacher Dashboard, Reports & QA Evidence -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
