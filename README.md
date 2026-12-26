@@ -1,4 +1,4 @@
-# PPDK USM Digital Learning Platform (Group 1)
+# CKS221W - PPDK USM Digital Learning Platform (Group 1)
 
 **Course:** CKS221/CSE341 — Software Architecture and Design (Semester 1, 2026/2027)  
 **Case Study:** Digital Learning Platform for Special Needs Children in PPDK USM  
