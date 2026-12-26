@@ -1,0 +1,451 @@
+/* ==========================================================================
+ * Module: Humanising HCI & Autism-Friendly Accessible Stylesheet
+ * Author: Li Jianzheng (USM202504353)
+ * Course Alignment: Humanising HCI (Care in Design, Minimalist Low-Stimulation UI)
+ * Quality Attribute: Usability & Accessibility (Nielsen Heuristics)
+ * ========================================================================== */
+
+:root {
+  --bg-page: #f4f7f5;
+  --bg-card: #ffffff;
+  --text-main: #1f2d3d;
+  --text-muted: #52606d;
+  --primary: #2b7a78;
+  --primary-hover: #205e5c;
+  --secondary: #e6f2f1;
+  --accent-star: #f59f00;
+  --success-bg: #d8f3dc;
+  --success-text: #1b4332;
+  --warn-bg: #fff3bf;
+  --warn-text: #664d03;
+  --border-soft: #d9e2ec;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-soft: 0 6px 20px rgba(31, 45, 61, 0.07);
+}
+
+/* High-Contrast Accessibility Theme (Care in Design) */
+body.high-contrast {
+  --bg-page: #000000;
+  --bg-card: #121212;
+  --text-main: #ffffff;
+  --text-muted: #e2e8f0;
+  --primary: #ffd43b;
+  --primary-hover: #fcc419;
+  --secondary: #2b2b2b;
+  --border-soft: #ffffff;
+  --success-bg: #14532d;
+  --success-text: #ffffff;
+  --warn-bg: #713f12;
+  --warn-text: #ffffff;
+}
+
+body.high-contrast .btn-primary,
+body.high-contrast .brand-badge {
+  color: #000000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* Top Bar */
+.topbar {
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border-soft);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+
+.brand-badge {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+}
+
+.brand-title { font-size: 1.25rem; font-weight: 700; }
+
+.status-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.pill {
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+}
+
+.pill-online { background: var(--success-bg); color: var(--success-text); }
+.pill-offline { background: var(--warn-bg); color: var(--warn-text); }
+.pill-perf { background: #e7f5ff; color: #1864ab; }
+.pill-warn { background: #ffe3e3; color: #c92a2a; }
+
+.btn-mini {
+  background: var(--secondary);
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-mini:hover { filter: brightness(0.95); }
+
+.btn-culture {
+  background: #ede9fe;
+  color: #4c1d95;
+  border-color: #c4b5fd;
+}
+
+body.high-contrast .btn-culture {
+  background: #ffd43b;
+  color: #000000;
+}
+
+.btn-danger {
+  background: #ffe3e3;
+  color: #a61e4d;
+  border-color: #ffa8a8;
+}
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: 1060px;
+  margin: 24px auto;
+  padding: 0 18px;
+  flex: 1;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-header { text-align: center; margin-bottom: 24px; }
+.hero-header h1 { font-size: 1.9rem; margin-bottom: 6px; }
+.subtitle { color: var(--text-muted); font-size: 1.05rem; }
+.section-label { font-size: 1.15rem; margin-bottom: 14px; color: var(--text-main); }
+
+/* Oversized Touch Avatar Cards */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.avatar-card {
+  background: var(--secondary);
+  border: 3px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.08s ease;
+  color: var(--text-main);
+}
+
+.avatar-card:hover, .avatar-card:focus {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  outline: 3px solid var(--primary);
+}
+
+.avatar-emoji { font-size: 3.4rem; line-height: 1; }
+.avatar-name { font-size: 1.3rem; font-weight: 700; }
+.avatar-stars { font-size: 1rem; font-weight: 600; color: var(--text-muted); }
+
+/* Divider & Teacher Login */
+.divider {
+  text-align: center;
+  border-bottom: 1px solid var(--border-soft);
+  line-height: 0.1em;
+  margin: 26px 0;
+}
+
+.divider span {
+  background: var(--bg-card);
+  padding: 0 14px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.teacher-login-box { display: flex; flex-direction: column; align-items: center; }
+
+.teacher-form {
+  width: 100%;
+  max-width: 380px;
+  background: var(--secondary);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+}
+
+.form-row { display: flex; flex-direction: column; margin-bottom: 12px; }
+.form-row label { font-weight: 600; margin-bottom: 4px; }
+.form-row input { padding: 10px 12px; border: 2px solid var(--border-soft); border-radius: 8px; font-size: 1rem; }
+.hint-text { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+.error-text { color: #c92a2a; font-weight: 600; margin-bottom: 10px; }
+.form-actions { display: flex; gap: 10px; }
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-ghost {
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primary { background: var(--primary); color: #ffffff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--secondary); color: var(--text-main); border-color: var(--border-soft); }
+.btn-ghost { background: transparent; color: var(--text-muted); }
+.btn-large { padding: 14px 26px; font-size: 1.05rem; }
+.btn-touch { min-height: 54px; min-width: 120px; font-size: 1.05rem; }
+
+/* Child Home & Module Grid */
+.child-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.star-counter {
+  background: #fff9db;
+  color: #8f5b00;
+  border: 2px solid #ffe066;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.module-card {
+  background: var(--secondary);
+  border: 3px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-main);
+  transition: transform 0.08s ease, border-color 0.08s ease;
+}
+
+.module-card:hover, .module-card:focus {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  outline: 3px solid var(--primary);
+}
+
+.module-icon { font-size: 2.6rem; }
+.module-name { font-size: 1.25rem; font-weight: 800; }
+.module-desc { font-size: 0.95rem; color: var(--text-muted); }
+
+/* Activity Stage */
+.activity-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.activity-title-wrap { text-align: center; }
+
+.step-badge {
+  display: inline-block;
+  background: var(--secondary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.prompt-box {
+  background: var(--secondary);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.prompt-visual { font-size: 4.5rem; line-height: 1.2; margin-bottom: 12px; }
+.prompt-question { font-size: 1.55rem; font-weight: 800; }
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.option-btn {
+  min-height: 110px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.06s ease, background-color 0.06s ease;
+}
+
+.option-btn:hover { transform: scale(1.02); background: var(--secondary); }
+.option-btn.opt-correct { background: var(--success-bg); border-color: #2f9e44; color: var(--success-text); }
+.option-btn.opt-try-again { background: var(--warn-bg); border-color: #f08c00; color: var(--warn-text); }
+
+.feedback-banner {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.feedback-success { background: var(--success-bg); color: var(--success-text); }
+.feedback-encourage { background: var(--warn-bg); color: var(--warn-text); }
+
+/* Teacher Dashboard & Moore's Quality Model Cards */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.dashboard-actions { display: flex; gap: 10px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.kpi-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+.kpi-value { font-size: 1.7rem; font-weight: 800; margin-top: 4px; }
+.dash-section-title { font-size: 1.2rem; margin: 22px 0 12px; }
+.table-wrap { overflow-x: auto; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.data-table th, .data-table td { border-bottom: 1px solid var(--border-soft); padding: 12px 10px; text-align: left; }
+.data-table th { background: var(--secondary); font-weight: 700; }
+
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.qa-card {
+  background: var(--secondary);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.qa-cat-observable { border-top-color: #1971c2; }
+.qa-cat-nonobservable { border-top-color: #2b8a3e; }
+.qa-cat-intrinsic { border-top-color: #7048e8; }
+.qa-cat-hci { border-top-color: #e8590c; }
+
+.qa-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  margin-bottom: 8px;
+  border: 1px solid var(--border-soft);
+}
+
+.qa-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+.qa-metric { font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+.qa-note { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; }
+.qa-sep { border: none; border-top: 1px dashed var(--border-soft); margin: 10px 0; }
+
+.qa-log {
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-height: 140px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer { text-align: center; padding: 14px; font-size: 0.85rem; color: var(--text-muted); }
