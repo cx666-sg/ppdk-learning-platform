@@ -1,18 +1,19 @@
 /* ==========================================================================
- * Module: Authentication (RBAC) & Offline Resilience / Sync Engine
+ * Module: Authentication (RBAC), Data Persistence & Offline Sync Engine
  * Author: CHEN XING (Leader - USM202504166)
- * Quality Attributes: Security (RBAC), Basic Fault Tolerance / Offline Resilience
+ * Architecture Styles: Layered (Data Layer) + Event-Based & Shared-Data (C&C)
+ * Quality Attributes: Security (RBAC), Reliability / Offline Resilience
  * ========================================================================== */
 
 window.PPDK = window.PPDK || {};
 
 (function (PPDK) {
   var STORAGE_KEYS = {
-    STUDENTS: "ppdk_students_v1",
-    QUEUE: "ppdk_offline_queue_v1",
-    SYNC_LOG: "ppdk_sync_log_v1",
-    SECURITY_LOG: "ppdk_security_log_v1",
-    PERF_LOG: "ppdk_perf_log_v1"
+    STUDENTS: "ppdk_students_v2",
+    QUEUE: "ppdk_offline_queue_v2",
+    SYNC_LOG: "ppdk_sync_log_v2",
+    SECURITY_LOG: "ppdk_security_log_v2",
+    PERF_LOG: "ppdk_perf_log_v2"
   };
 
   var DEFAULT_STUDENTS = [
@@ -22,14 +23,13 @@ window.PPDK = window.PPDK || {};
     { id: "stu-4", name: "Adam", avatar: "🐳", stars: 15, completed: 5, correct: 14, totalAttempts: 15, lastActive: "Today, 11:00" }
   ];
 
-  // Teacher credentials for RBAC demonstration
   var TEACHER_CREDENTIALS = {
     username: "teacher",
     password: "ppdk2026"
   };
 
   var state = {
-    currentUser: null, // { role: 'child' | 'teacher', id, name }
+    currentUser: null, // Volatile session state (Topic 3: Volatile vs Persistent data)
     simulatedOffline: false
   };
 
@@ -56,21 +56,15 @@ window.PPDK = window.PPDK || {};
   }
 
   function initStorage() {
-    if (!safeRead(STORAGE_KEYS.STUDENTS, null)) {
-      safeWrite(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
-    }
-    if (!safeRead(STORAGE_KEYS.QUEUE, null)) {
-      safeWrite(STORAGE_KEYS.QUEUE, []);
-    }
+    if (!safeRead(STORAGE_KEYS.STUDENTS, null)) safeWrite(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
+    if (!safeRead(STORAGE_KEYS.QUEUE, null)) safeWrite(STORAGE_KEYS.QUEUE, []);
     if (!safeRead(STORAGE_KEYS.SYNC_LOG, null)) {
-      safeWrite(STORAGE_KEYS.SYNC_LOG, ["[" + nowTime() + "] System initialized in online mode."]);
+      safeWrite(STORAGE_KEYS.SYNC_LOG, ["[" + nowTime() + "] Data persistence ready (Online mode)."]);
     }
     if (!safeRead(STORAGE_KEYS.SECURITY_LOG, null)) {
-      safeWrite(STORAGE_KEYS.SECURITY_LOG, ["[" + nowTime() + "] RBAC Guard active (Child vs Teacher roles)."]);
+      safeWrite(STORAGE_KEYS.SECURITY_LOG, ["[" + nowTime() + "] RBAC Guard initialized (Child vs Teacher roles)."]);
     }
-    if (!safeRead(STORAGE_KEYS.PERF_LOG, null)) {
-      safeWrite(STORAGE_KEYS.PERF_LOG, []);
-    }
+    if (!safeRead(STORAGE_KEYS.PERF_LOG, null)) safeWrite(STORAGE_KEYS.PERF_LOG, []);
   }
 
   function isOnline() {
@@ -113,21 +107,23 @@ window.PPDK = window.PPDK || {};
     var pill = document.getElementById("network-pill");
     var btn = document.getElementById("btn-toggle-offline");
     var queue = safeRead(STORAGE_KEYS.QUEUE, []);
+    var isBM = PPDK.AudioUI && PPDK.AudioUI.getLang() === "bm";
 
     if (!pill) return;
     if (isOnline()) {
-      pill.textContent = "🟢 Online (Synced)";
+      pill.textContent = isBM ? "🟢 Dalam Talian (Disegerak)" : "🟢 Online (Synced)";
       pill.className = "pill pill-online";
-      if (btn) btn.textContent = "Simulate Wi-Fi Drop";
+      if (btn) btn.textContent = isBM ? "Simulasi Tiada Wi-Fi" : "Simulate Wi-Fi Drop";
     } else {
-      pill.textContent = "🟠 Offline Mode — " + queue.length + " saved locally";
+      pill.textContent = isBM
+        ? "🟠 Mod Luar Talian — " + queue.length + " disimpan"
+        : "🟠 Offline Mode — " + queue.length + " saved locally";
       pill.className = "pill pill-offline";
-      if (btn) btn.textContent = "Reconnect Wi-Fi";
+      if (btn) btn.textContent = isBM ? "Sambung Semula Wi-Fi" : "Reconnect Wi-Fi";
     }
   }
 
   function saveActivityRecord(record) {
-    // 1. Always update local student progress immediately (zero data loss)
     var students = safeRead(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
     for (var i = 0; i < students.length; i++) {
       if (students[i].id === record.studentId) {
@@ -141,21 +137,20 @@ window.PPDK = window.PPDK || {};
     }
     safeWrite(STORAGE_KEYS.STUDENTS, students);
 
-    // 2. Check connectivity: sync immediately if online, or queue locally if offline
     if (isOnline()) {
-      addSyncLog("Synced activity '" + record.moduleTitle + "' for " + record.studentName + " (+" + record.starsEarned + "⭐).");
+      addSyncLog("Synced '" + record.moduleTitle + "' for " + record.studentName + " (+" + record.starsEarned + "⭐).");
     } else {
       var queue = safeRead(STORAGE_KEYS.QUEUE, []);
       queue.push(record);
       safeWrite(STORAGE_KEYS.QUEUE, queue);
-      addSyncLog("OFFLINE: Saved '" + record.moduleTitle + "' locally in queue (" + queue.length + " pending).");
+      addSyncLog("OFFLINE: Persisted '" + record.moduleTitle + "' locally (" + queue.length + " pending sync).");
     }
     updateNetworkUI();
   }
 
   function flushOfflineQueue() {
     if (!isOnline()) {
-      addSyncLog("Sync skipped — still offline.");
+      addSyncLog("Sync deferred — device is currently offline.");
       updateNetworkUI();
       return 0;
     }
@@ -166,11 +161,9 @@ window.PPDK = window.PPDK || {};
     }
     var count = queue.length;
     safeWrite(STORAGE_KEYS.QUEUE, []);
-    addSyncLog("RECONNECTED: Auto-synced " + count + " offline activity record(s) to server.");
+    addSyncLog("RECONNECTED: Auto-synced " + count + " offline record(s) with zero data loss.");
     updateNetworkUI();
-    if (PPDK.AudioUI) {
-      PPDK.AudioUI.playChime("success");
-    }
+    if (PPDK.AudioUI) PPDK.AudioUI.playChime("success");
     if (PPDK.Dashboard && state.currentUser && state.currentUser.role === "teacher") {
       PPDK.Dashboard.render();
     }
@@ -195,7 +188,7 @@ window.PPDK = window.PPDK || {};
 
   function loginAsTeacher(username, password) {
     if (username.trim() === TEACHER_CREDENTIALS.username && password === TEACHER_CREDENTIALS.password) {
-      state.currentUser = { role: "teacher", id: "teacher-1", name: "PPDK Teacher" };
+      state.currentUser = { role: "teacher", id: "teacher-1", name: "Cikgu PPDK" };
       addSecurityLog("Teacher authentication SUCCESS (Role: TEACHER, Dashboard unlocked).");
       showView("view-teacher");
       if (PPDK.Dashboard) PPDK.Dashboard.render();
@@ -207,7 +200,7 @@ window.PPDK = window.PPDK || {};
 
   function logout() {
     if (state.currentUser) {
-      addSecurityLog("Session ended for " + state.currentUser.name + " (" + state.currentUser.role + ").");
+      addSecurityLog("Session closed for " + state.currentUser.name + " (" + state.currentUser.role + ").");
     }
     state.currentUser = null;
     showView("view-login");
@@ -215,7 +208,6 @@ window.PPDK = window.PPDK || {};
   }
 
   function showView(viewId) {
-    // RBAC Route Guard
     if (viewId === "view-teacher" && (!state.currentUser || state.currentUser.role !== "teacher")) {
       addSecurityLog("RBAC BLOCKED unauthorized attempt to open Teacher Dashboard.");
       alert("Access Denied: Teacher login required.");
@@ -253,7 +245,10 @@ window.PPDK = window.PPDK || {};
         var t0 = performance.now();
         if (PPDK.AudioUI) {
           PPDK.AudioUI.playChime("tap");
-          PPDK.AudioUI.speak("Hello " + stu.name + "! Let's learn together.");
+          var greet = PPDK.AudioUI.getLang() === "bm"
+            ? "Hai " + stu.name + "! Mari belajar bersama."
+            : "Hello " + stu.name + "! Let's learn together.";
+          PPDK.AudioUI.speak(greet);
         }
         loginAsChild(stu.id);
         recordPerfMetric("Child Avatar Login", performance.now() - t0);
@@ -263,23 +258,21 @@ window.PPDK = window.PPDK || {};
   }
 
   function bindEvents() {
-    // Browser native online/offline events (works with DevTools F12 -> Network -> Offline)
     window.addEventListener("offline", function () {
-      addSyncLog("Browser network connection LOST. Switched to LocalStorage Offline Mode.");
+      addSyncLog("Browser network LOST. Switched to LocalStorage Offline Mode.");
       updateNetworkUI();
     });
     window.addEventListener("online", function () {
-      addSyncLog("Browser network connection RESTORED.");
+      addSyncLog("Browser network RESTORED.");
       flushOfflineQueue();
     });
 
-    // In-app Offline Simulation Button (convenient for live demos)
     var btnSim = document.getElementById("btn-toggle-offline");
     if (btnSim) {
       btnSim.addEventListener("click", function () {
         state.simulatedOffline = !state.simulatedOffline;
         if (state.simulatedOffline) {
-          addSyncLog("Simulated Wi-Fi drop activated. App running offline without crashing.");
+          addSyncLog("Simulated Wi-Fi drop active. App continues smoothly offline.");
           updateNetworkUI();
         } else {
           addSyncLog("Simulated Wi-Fi restored. Triggering automatic sync...");
@@ -288,7 +281,6 @@ window.PPDK = window.PPDK || {};
       });
     }
 
-    // Teacher login UI toggle
     var openTeacherBtn = document.getElementById("btn-open-teacher-login");
     var teacherForm = document.getElementById("teacher-login-form");
     var cancelTeacherBtn = document.getElementById("btn-cancel-teacher");
@@ -314,7 +306,7 @@ window.PPDK = window.PPDK || {};
         var u = document.getElementById("teacher-user").value;
         var p = document.getElementById("teacher-pass").value;
         if (!loginAsTeacher(u, p)) {
-          errText.textContent = "Invalid credentials. Use teacher / ppdk2026.";
+          errText.textContent = "Invalid credentials. Please use teacher / ppdk2026.";
           errText.classList.remove("hidden");
         } else {
           teacherForm.reset();
@@ -326,9 +318,7 @@ window.PPDK = window.PPDK || {};
     }
 
     var logoutBtn = document.getElementById("btn-logout");
-    if (logoutBtn) {
-      logoutBtn.addEventListener("click", logout);
-    }
+    if (logoutBtn) logoutBtn.addEventListener("click", logout);
   }
 
   PPDK.AuthOffline = {
@@ -346,6 +336,7 @@ window.PPDK = window.PPDK || {};
     getSecurityLogs: function () { return safeRead(STORAGE_KEYS.SECURITY_LOG, []); },
     getPerfLogs: function () { return safeRead(STORAGE_KEYS.PERF_LOG, []); },
     isOnline: isOnline,
+    updateNetworkUI: updateNetworkUI,
     saveActivityRecord: saveActivityRecord,
     flushOfflineQueue: flushOfflineQueue,
     recordPerfMetric: recordPerfMetric,

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPDK USM — Digital Learning Platform</title>
+  <title>PPDK USM — CalmLearn Digital Learning Platform</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Top Status & Accessibility Bar -->
+  <!-- Top Status, Culture (EN/BM) & Accessibility Bar -->
   <header class="topbar" role="banner">
     <div class="brand">
       <span class="brand-badge">PPDK USM</span>
@@ -15,19 +15,22 @@
     </div>
 
     <div class="status-pills" aria-live="polite">
-      <span id="network-pill" class="pill pill-online" title="Network & Offline Resilience Status">
+      <span id="network-pill" class="pill pill-online" title="Reliability & Offline Resilience Status">
         🟢 Online (Synced)
       </span>
-      <span id="perf-pill" class="pill pill-perf" title="Real-time UI & Audio Feedback Latency">
+      <span id="perf-pill" class="pill pill-perf" title="Observable Performance: UI & Audio Feedback Latency">
         ⚡ Feedback: -- ms
       </span>
+      <button id="btn-toggle-lang" class="btn-mini btn-culture" type="button" title="Humanising HCI — Culture in Interaction (EN / BM)">
+        🌐 EN / BM
+      </button>
       <button id="btn-toggle-offline" class="btn-mini" type="button" title="Test Fault Tolerance / Offline Mode">
         Simulate Wi-Fi Drop
       </button>
-      <button id="btn-toggle-contrast" class="btn-mini" type="button" title="Toggle High-Contrast Accessibility Mode">
+      <button id="btn-toggle-contrast" class="btn-mini" type="button" title="Care in Design — High-Contrast Accessibility">
         High Contrast
       </button>
-      <button id="btn-toggle-sound" class="btn-mini" type="button" title="Toggle Audio & Voice">
+      <button id="btn-toggle-sound" class="btn-mini" type="button" title="Toggle Audio & Voice Cues">
         🔊 Sound: ON
       </button>
       <button id="btn-logout" class="btn-mini btn-danger hidden" type="button">
@@ -40,34 +43,34 @@
     <!-- VIEW 1: ROLE-BASED LOGIN SCREEN -->
     <section id="view-login" class="card view-section">
       <div class="hero-header">
-        <h1>Welcome to PPDK USM Learning Space</h1>
-        <p class="subtitle">Tap your picture to start learning, or sign in as a teacher.</p>
+        <h1 data-i18n="welcomeTitle">Welcome to PPDK USM Learning Space</h1>
+        <p class="subtitle" data-i18n="welcomeSub">Tap your picture to start learning, or sign in as Cikgu (Teacher).</p>
       </div>
 
-      <h2 class="section-label">Student Learners (Tap Your Avatar)</h2>
+      <h2 class="section-label" data-i18n="studentPickLabel">Student Learners (Tap Your Avatar — Minimal Input)</h2>
       <div id="student-avatar-grid" class="avatar-grid"></div>
 
-      <div class="divider"><span>Teacher &amp; Staff Access (RBAC Protected)</span></div>
+      <div class="divider"><span data-i18n="teacherDivider">Cikgu / Teacher Access (RBAC Protected)</span></div>
 
       <div class="teacher-login-box">
-        <button id="btn-open-teacher-login" class="btn-secondary btn-large" type="button">
+        <button id="btn-open-teacher-login" class="btn-secondary btn-large" type="button" data-i18n="teacherLoginBtn">
           👩‍🏫 Teacher Dashboard Login
         </button>
 
         <form id="teacher-login-form" class="teacher-form hidden" autocomplete="off">
           <div class="form-row">
-            <label for="teacher-user">Username</label>
+            <label for="teacher-user" data-i18n="usernameLabel">Username</label>
             <input id="teacher-user" type="text" placeholder="teacher" required />
           </div>
           <div class="form-row">
-            <label for="teacher-pass">Password</label>
+            <label for="teacher-pass" data-i18n="passwordLabel">Password</label>
             <input id="teacher-pass" type="password" placeholder="ppdk2026" required />
           </div>
           <p class="hint-text">Demo Credentials — Username: <strong>teacher</strong> | Password: <strong>ppdk2026</strong></p>
           <p id="teacher-login-error" class="error-text hidden"></p>
           <div class="form-actions">
-            <button type="submit" class="btn-primary">Sign In as Teacher</button>
-            <button id="btn-cancel-teacher" type="button" class="btn-ghost">Cancel</button>
+            <button type="submit" class="btn-primary" data-i18n="signInBtn">Sign In as Teacher</button>
+            <button id="btn-cancel-teacher" type="button" class="btn-ghost" data-i18n="cancelBtn">Cancel</button>
           </div>
         </form>
       </div>
@@ -78,10 +81,10 @@
       <div class="child-banner">
         <div>
           <h1 id="child-greeting">Hello!</h1>
-          <p class="subtitle">Choose a calm activity to play and earn stars.</p>
+          <p class="subtitle" data-i18n="childHomeSub">Choose a calm activity to play and earn stars.</p>
         </div>
         <div class="star-counter" aria-label="Total Stars Earned">
-          ⭐ <span id="child-star-count">0</span> Stars
+          ⭐ <span id="child-star-count">0</span> <span data-i18n="starsWord">Stars</span>
         </div>
       </div>
 
@@ -91,12 +94,12 @@
     <!-- VIEW 3: INTERACTIVE LEARNING ACTIVITY STAGE -->
     <section id="view-activity" class="card view-section hidden">
       <div class="activity-header">
-        <button id="btn-back-home" class="btn-secondary btn-touch" type="button">⬅ Back</button>
+        <button id="btn-back-home" class="btn-secondary btn-touch" type="button" data-i18n="backBtn">⬅ Back</button>
         <div class="activity-title-wrap">
           <h2 id="activity-title">Activity</h2>
-          <span id="activity-step" class="step-badge">Question 1 / 3</span>
+          <span id="activity-step" class="step-badge">Step 1 / 3</span>
         </div>
-        <button id="btn-repeat-voice" class="btn-secondary btn-touch" type="button">🔊 Hear Again</button>
+        <button id="btn-repeat-voice" class="btn-secondary btn-touch" type="button" data-i18n="hearAgainBtn">🔊 Hear Again</button>
       </div>
 
       <div id="activity-prompt-box" class="prompt-box">
@@ -109,12 +112,12 @@
       <div id="activity-feedback" class="feedback-banner hidden" role="status" aria-live="assertive"></div>
     </section>
 
-    <!-- VIEW 4: TEACHER DASHBOARD & QA EVIDENCE -->
+    <!-- VIEW 4: TEACHER DASHBOARD & MOORE'S QUALITY MODEL EVIDENCE -->
     <section id="view-teacher" class="card view-section hidden">
       <div class="dashboard-header">
         <div>
-          <h1>PPDK Teacher Dashboard</h1>
-          <p class="subtitle">Track student progress, award stars, and verify architecture quality metrics.</p>
+          <h1 data-i18n="dashTitle">PPDK Cikgu / Teacher Dashboard</h1>
+          <p class="subtitle" data-i18n="dashSub">Track student progress, award stars, and verify quality attributes via Moore's Quality Model.</p>
         </div>
         <div class="dashboard-actions">
           <button id="btn-export-csv" class="btn-primary" type="button">⬇ Export CSV Report</button>
@@ -126,7 +129,7 @@
       <div id="teacher-kpi-grid" class="kpi-grid"></div>
 
       <!-- Student Progress Table -->
-      <h2 class="dash-section-title">Student Progress &amp; Rewards</h2>
+      <h2 class="dash-section-title">Student Progress &amp; Positive Reinforcement</h2>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
@@ -143,58 +146,75 @@
         </table>
       </div>
 
-      <!-- Quality Attributes Live Evidence Panel -->
-      <h2 class="dash-section-title">Architecture Quality Attributes — Live Verification Evidence</h2>
+      <!-- Moore's Quality Model Live Evidence Panel (Lecture 10) -->
+      <h2 class="dash-section-title">Quality Evaluation — Moore's Quality Model (Live Evidence)</h2>
       <div class="qa-grid">
-        <div class="qa-card">
-          <h3>1. Performance (&lt;100ms Feedback)</h3>
+        <!-- Category 1: Observable During Execution -->
+        <div class="qa-card qa-cat-observable">
+          <span class="qa-tag">1. Observable During Execution</span>
+          <h3>Performance (&lt;100ms) &amp; Reliability (Offline)</h3>
           <p id="qa-perf-summary" class="qa-metric">No interactions recorded yet.</p>
           <ul id="qa-perf-log" class="qa-log"></ul>
-        </div>
-
-        <div class="qa-card">
-          <h3>2. Fault Tolerance / Offline Resilience</h3>
+          <hr class="qa-sep" />
           <p id="qa-offline-summary" class="qa-metric"></p>
           <ul id="qa-sync-log" class="qa-log"></ul>
         </div>
 
-        <div class="qa-card">
-          <h3>3. Modularity &amp; Extensibility (Plugins)</h3>
+        <!-- Category 2: Not Observable During Execution -->
+        <div class="qa-card qa-cat-nonobservable">
+          <span class="qa-tag">2. Not Observable During Execution</span>
+          <h3>Modifiability &amp; Extensibility (OCP Plugins)</h3>
           <p id="qa-mod-summary" class="qa-metric"></p>
-          <button id="btn-demo-plugin" class="btn-secondary" type="button" style="margin-top:8px;">
+          <p class="qa-note">Open/Closed Principle: Core code stays closed for modification, open for new module plugins.</p>
+          <button id="btn-demo-plugin" class="btn-secondary" type="button" style="margin:8px 0;">
             + Live Demo: Inject New Module Plugin
           </button>
           <ul id="qa-mod-list" class="qa-log"></ul>
         </div>
 
-        <div class="qa-card">
-          <h3>4. Security (Role-Based Access Control)</h3>
-          <p class="qa-metric">Child accounts are restricted from Teacher routes; teacher access requires authentication.</p>
+        <!-- Category 3: Intrinsic to Architecture/Design -->
+        <div class="qa-card qa-cat-intrinsic">
+          <span class="qa-tag">3. Intrinsic to Architecture &amp; Design</span>
+          <h3>Security (RBAC), Consistency &amp; Traceability</h3>
+          <p class="qa-metric">Layered Style (UI / Logic / LocalStorage) + RBAC route guard + Work Assignment across 5 members.</p>
           <ul id="qa-security-log" class="qa-log"></ul>
+        </div>
+
+        <!-- Humanising HCI + Nielsen's Heuristics Card -->
+        <div class="qa-card qa-cat-hci">
+          <span class="qa-tag">Humanising HCI (3 Pillars + Nielsen)</span>
+          <h3>Social Cues, Culture (EN/BM) &amp; Care in Design</h3>
+          <ul class="qa-log">
+            <li><strong>Social Cues:</strong> Encouraging microcopy &amp; gentle repair paths (no harsh error red screens).</li>
+            <li><strong>Culture:</strong> Live English / Bahasa Melayu switch + Malaysian PPDK classroom context (<em>Cikgu</em>).</li>
+            <li><strong>Care (Accessibility):</strong> Calm palette, oversized targets, High-Contrast toggle, Web Speech repeat.</li>
+            <li><strong>Care (Privacy &amp; Safety):</strong> Local-first data storage, zero ads, RBAC separation of Child/Teacher.</li>
+            <li><strong>Nielsen Heuristics:</strong> Visibility of status (Online/ms pills), Match real world (EN/BM), User control (Back/Hear Again).</li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    CKS221/CSE341 Software Architecture &amp; Design — Group 1 (PPDK USM Prototype)
+    CKS221/CSE341 Software Architecture &amp; Design — Group 1 (PPDK USM Evolutionary Prototype)
   </footer>
 
-  <!-- Modular Script Loading Order (Zero Build Tools / Works directly via file://) -->
-  <!-- 1. Leader (CHEN XING): Auth, RBAC, LocalStorage & Offline Sync Engine -->
+  <!-- Modular Script Loading Order (Layered & Decoupled — Works directly via file://) -->
+  <!-- 1. Leader (CHEN XING): Data Persistence, RBAC & Event-Based Offline Sync -->
   <script src="js/auth-offline.js"></script>
-  <!-- 2. Li Jianzheng: Accessible UI Controls & <100ms Web Audio + Speech Engine -->
+  <!-- 2. Li Jianzheng: Humanising HCI (EN/BM Culture, Social Cues) & <100ms Audio Engine -->
   <script src="js/audio-ui.js"></script>
-  <!-- 3. Ma yifei: Modular Activity Plugin Registry + Literacy & Numeracy -->
+  <!-- 3. Ma yifei: Modular Activity Plugin Core (OCP) + Literacy & Numeracy -->
   <script src="js/activity-core.js"></script>
   <script src="js/modules/literacy.js"></script>
   <script src="js/modules/numeracy.js"></script>
-  <!-- 4. YANG JINKE: 4 Extended Modular Learning Plugins -->
+  <!-- 4. YANG JINKE: 4 Extended Bilingual Learning Plugins -->
   <script src="js/modules/cognitive.js"></script>
   <script src="js/modules/communication.js"></script>
   <script src="js/modules/basic-living.js"></script>
   <script src="js/modules/social-skills.js"></script>
-  <!-- 5. CHENG ZIANG: Teacher Dashboard, Reports & QA Evidence -->
+  <!-- 5. CHENG ZIANG: Teacher Dashboard, CSV Export & Moore's Quality Model Panel -->
   <script src="js/dashboard.js"></script>
 </body>
 </html>
