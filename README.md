@@ -10,6 +10,6 @@
 |---|---|---|---|
 | 1 | Core Framework, RBAC Login & Offline Sync (`index.html`, `auth-offline.js`) | CHEN XING (USM202504166) - Leader | [x] In Progress |
 | 2 | Accessible UI & <100ms Audio Engine (`style.css`, `audio-ui.js`) | LI JIANZHENG (USM202504353) | [x] In Progress |
-| 3 | Modular Plugin Core + Literacy & Numeracy (`activity-core.js`, `literacy.js`, `numeracy.js`) | MA YIFEI (USM202504455) | [ ] Pending |
+| 3 | Modular Plugin Core + Literacy & Numeracy (`activity-core.js`, `literacy.js`, `numeracy.js`) | MA YIFEI (USM202504455) | [x] Completed |
 | 4 | Extended Learning Plugins (`cognitive.js`, `communication.js`, `basic-living.js`, `social-skills.js`) | YANG JINKE(USM202504688) | [ ] Pending |
 | 5 | Teacher Dashboard, CSV Export & QA Evidence (`dashboard.js`) | CHENG ZIANG(USM202504184) | [ ] Pending |
